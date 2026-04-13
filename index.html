@@ -289,7 +289,7 @@ tbody tr:hover td{background:var(--bg2)}
 <div id="loginScreen" class="screen active">
   <div class="login-page">
     <header class="login-header">
-      <div class="login-wordmark">ZHCET<span>·</span>DB</div>
+      <div class="login-wordmark">Amber's ZHCET<span>·</span>DB</div>
       <div class="login-tagline">Faculty Records System</div>
     </header>
 
@@ -575,7 +575,6 @@ async function checkHealth() {
   } catch {
     useAPI = false;
     setPgStatus('off','Demo mode');
-    setBar('warn','⚠ Running in demo mode — data resets on refresh');
     document.getElementById('hsPgStatus').textContent = 'Demo';
     return false;
   }
