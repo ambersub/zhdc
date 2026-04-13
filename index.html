@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ZHCET · Faculty Database</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f5f0;
+  --bg2:#eeebe3;
+  --bg3:#e5e1d7;
+  --ink:#111110;
+  --ink2:#444440;
+  --ink3:#888880;
+  --rule:#d4d0c7;
+  --red:#c0392b;
+  --red-bg:#fdf2f1;
+  --green:#1a6b3c;
+  --green-bg:#edf6f1;
+  --blue:#1a3f7a;
+  --blue-bg:#eef3fc;
+  --amber:#8a5a00;
+  --amber-bg:#fdf6e7;
+  --accent:#c0392b;
+  --head:'Bebas Neue',sans-serif;
+  --sans:'IBM Plex Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.5}
+
+/* ── screens ── */
+.screen{display:none}.screen.active{display:block}
+
+/* ══════════════ LOGIN ══════════════ */
+.login-page{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:var(--ink)}
+
+.login-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 2rem;border-bottom:1px solid rgba(255,255,255,.1)
+}
+.login-wordmark{font-family:var(--head);font-size:1.6rem;letter-spacing:.05em;color:#fff}
+.login-wordmark span{color:var(--accent)}
+.login-tagline{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase}
+
+.login-body{display:grid;grid-template-columns:1fr 420px;align-items:stretch}
+
+.login-hero{
+  padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(255,255,255,.08);
+  position:relative;overflow:hidden
+}
+.login-hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    0deg,transparent,transparent 39px,rgba(255,255,255,.03) 39px,rgba(255,255,255,.03) 40px
+  ),repeating-linear-gradient(
+    90deg,transparent,transparent 39px,rgba(255,255,255,.03) 39px,rgba(255,255,255,.03) 40px
+  );
+}
+.hero-big{
+  font-family:var(--head);font-size:clamp(4rem,8vw,8rem);line-height:.95;
+  color:rgba(255,255,255,.06);letter-spacing:.02em;position:relative;z-index:1;
+  user-select:none
+}
+.hero-text{position:relative;z-index:1;margin-top:2rem}
+.hero-text h1{
+  font-family:var(--head);font-size:clamp(1.8rem,3vw,3rem);
+  color:#fff;letter-spacing:.05em;line-height:1.1;margin-bottom:.75rem
+}
+.hero-text h1 em{color:var(--accent);font-style:normal}
+.hero-text p{font-family:var(--sans);font-size:.85rem;color:rgba(255,255,255,.4);max-width:360px;line-height:1.7}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;position:relative;z-index:1}
+.hstat strong{display:block;font-family:var(--head);font-size:2.5rem;color:#fff;letter-spacing:.03em}
+.hstat span{font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em}
+
+.login-form-side{
+  background:var(--bg);display:flex;align-items:center;justify-content:center;
+  padding:2.5rem 2rem
+}
+.login-box{width:100%}
+.login-box h2{font-family:var(--head);font-size:1.8rem;letter-spacing:.05em;margin-bottom:.25rem}
+.login-box .sub{font-family:var(--mono);font-size:.7rem;color:var(--ink3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2rem}
+
+.seg{display:flex;background:var(--bg2);border-radius:4px;padding:3px;gap:3px;margin-bottom:1.5rem}
+.seg-btn{
+  flex:1;padding:7px;border:none;background:none;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink3);cursor:pointer;border-radius:3px;transition:all .15s
+}
+.seg-btn.active{background:var(--ink);color:#fff}
+
+.fl{margin-bottom:.9rem}
+.fl label{display:block;font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.fl input{
+  width:100%;padding:10px 12px;border:1.5px solid var(--rule);
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:.9rem;
+  border-radius:3px;outline:none;transition:border .15s
+}
+.fl input:focus{border-color:var(--ink)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 20px;border-radius:3px;font-family:var(--mono);font-size:.75rem;
+  letter-spacing:.05em;text-transform:uppercase;font-weight:500;
+  cursor:pointer;border:1.5px solid;transition:all .15s;
+}
+.btn-blk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-blk:hover{background:#222}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn-ghost:hover{background:var(--bg2)}
+.btn-red{background:transparent;color:var(--red);border-color:var(--red)}
+.btn-red:hover{background:var(--red-bg)}
+.btn-full{width:100%}
+.btn-sm{padding:5px 12px;font-size:.68rem}
+
+.creds{
+  margin-top:1.25rem;padding:10px 12px;background:var(--bg2);
+  border-left:3px solid var(--rule);
+  font-family:var(--mono);font-size:.7rem;color:var(--ink3);line-height:1.9
+}
+.creds strong{color:var(--ink)}
+
+#apiBar{
+  display:none;padding:8px 12px;border-radius:3px;margin-bottom:1rem;
+  font-family:var(--mono);font-size:.72rem;border-left:3px solid
+}
+#apiBar.ok{display:block;background:var(--green-bg);color:var(--green);border-color:var(--green)}
+#apiBar.err{display:block;background:var(--red-bg);color:var(--red);border-color:var(--red)}
+#apiBar.warn{display:block;background:var(--amber-bg);color:var(--amber);border-color:#d4a500}
+
+.login-footer{
+  padding:1rem 2rem;border-top:1px solid rgba(255,255,255,.08);
+  font-family:var(--mono);font-size:.65rem;color:rgba(255,255,255,.2);
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+/* ══════════════ APP ══════════════ */
+.app-frame{display:grid;grid-template-rows:52px 1fr;min-height:100vh}
+
+.topbar{
+  background:var(--ink);display:flex;align-items:center;
+  justify-content:space-between;padding:0 1.5rem;
+  position:sticky;top:0;z-index:100
+}
+.t-left{display:flex;align-items:center;gap:1rem}
+.t-wordmark{font-family:var(--head);font-size:1.2rem;letter-spacing:.08em;color:#fff}
+.t-wordmark span{color:var(--accent)}
+.t-sep{width:1px;height:20px;background:rgba(255,255,255,.15)}
+.t-right{display:flex;align-items:center;gap:.75rem}
+#tUser{font-family:var(--mono);font-size:.75rem;color:rgba(255,255,255,.5)}
+.rpill{font-family:var(--mono);font-size:.65rem;padding:2px 9px;border-radius:2px;text-transform:uppercase;letter-spacing:.07em}
+.rp-admin  {background:rgba(192,57,43,.25);color:#e07060}
+.rp-faculty{background:rgba(26,63,122,.25);color:#7090d0}
+.rp-student{background:rgba(26,107,60,.25);color:#60b880}
+
+/* app body */
+.app-body{display:grid;grid-template-columns:200px 1fr}
+
+.sidebar{
+  background:var(--bg2);border-right:1px solid var(--rule);
+  padding:1.25rem 0;position:sticky;top:52px;
+  height:calc(100vh - 52px);overflow-y:auto
+}
+.sidebar-lbl{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);padding:.25rem 1.25rem;margin-bottom:.25rem;display:block
+}
+.nav-btn{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:8px 1.25rem;background:none;border:none;
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.03em;
+  color:var(--ink2);cursor:pointer;transition:all .12s;text-align:left;
+  border-left:2px solid transparent
+}
+.nav-btn:hover{background:var(--bg3);color:var(--ink)}
+.nav-btn.active{background:var(--bg);color:var(--ink);border-left-color:var(--accent);font-weight:500}
+.nav-btn .ico{font-size:.9rem;width:16px;text-align:center;flex-shrink:0}
+
+.pg-status{
+  margin:1rem .75rem .5rem;padding:8px 10px;background:var(--bg3);
+  border-radius:3px;font-family:var(--mono);font-size:.68rem;
+  display:flex;align-items:center;gap:7px
+}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot.on{background:var(--green);box-shadow:0 0 5px rgba(26,107,60,.6)}
+.dot.off{background:var(--red)}
+.dot.checking{background:var(--amber);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* panels */
+.main{padding:2rem;overflow-y:auto;height:calc(100vh - 52px)}
+.panel{display:none}.panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.ph{margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--rule);display:flex;align-items:flex-end;justify-content:space-between}
+.ph-left h2{font-family:var(--head);font-size:2rem;letter-spacing:.04em;line-height:1}
+.ph-left p{font-family:var(--mono);font-size:.7rem;color:var(--ink3);margin-top:4px;letter-spacing:.04em}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:1.5rem}
+.sc{background:var(--bg);padding:1rem 1.1rem}
+.sc-n{font-family:var(--head);font-size:2.2rem;letter-spacing:.03em;color:var(--ink)}
+.sc-l{font-family:var(--mono);font-size:.65rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+/* search bar */
+.sbar{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap}
+.sbar input,.sbar select{
+  padding:8px 11px;border:1.5px solid var(--rule);background:var(--bg);
+  color:var(--ink);font-family:var(--mono);font-size:.75rem;border-radius:3px;
+  outline:none;transition:border .12s
+}
+.sbar input{flex:1;min-width:200px}
+.sbar input:focus,.sbar select:focus{border-color:var(--ink)}
+
+/* table */
+.tbl-wrap{border:1px solid var(--rule);border-radius:4px;overflow:hidden;overflow-x:auto;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+thead th{
+  padding:9px 13px;font-family:var(--mono);font-size:.65rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink3);background:var(--bg2);
+  border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap
+}
+tbody td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--bg2)}
+
+.chip{font-family:var(--mono);font-size:.68rem;padding:1px 7px;border-radius:2px;background:var(--bg2);border:1px solid var(--rule);color:var(--ink2)}
+.tag-dept{font-family:var(--mono);font-size:.65rem;padding:2px 7px;border-radius:2px;background:var(--blue-bg);border:1px solid #c0d0f0;color:var(--blue)}
+.tag-desig{font-family:var(--mono);font-size:.65rem;padding:2px 7px;border-radius:2px;background:var(--amber-bg);border:1px solid #e8d090;color:var(--amber)}
+.name-f{font-weight:600;font-family:var(--sans)}
+.email-f{font-family:var(--mono);font-size:.72rem;color:var(--blue)}
+.area-f{font-size:.78rem;color:var(--ink3);font-style:italic}
+.no-r{text-align:center;padding:3rem;color:var(--ink3);font-family:var(--mono);font-size:.78rem}
+.acts{display:flex;gap:5px}
+
+/* alert */
+.alert{padding:9px 13px;border-radius:3px;font-family:var(--mono);font-size:.75rem;margin-bottom:1rem;border-left:3px solid}
+.alert-ok{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.alert-er{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+
+/* spinner */
+.spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .5s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* modal */
+.mbg{display:none;position:fixed;inset:0;background:rgba(17,17,16,.6);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.mbg.open{display:flex}
+.modal{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:2rem;width:90%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:mIn .18s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.97) translateY(-6px)}to{opacity:1;transform:none}}
+.modal h3{font-family:var(--head);font-size:1.5rem;letter-spacing:.05em;margin-bottom:1.25rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem}
+.fl select{width:100%;padding:10px 12px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:.9rem;border-radius:3px;outline:none;transition:border .15s}
+.fl select:focus{border-color:var(--ink)}
+
+/* profile */
+.profile-wrap{max-width:540px}
+.pcard{background:var(--bg);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.pcard-head{background:var(--ink);padding:1.5rem;display:flex;align-items:center;gap:1rem}
+.avatar{width:54px;height:54px;background:var(--accent);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:1.4rem;color:#fff;flex-shrink:0}
+.pname{font-family:var(--head);font-size:1.3rem;letter-spacing:.05em;color:#fff}
+.pdesig{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.45);letter-spacing:.06em;margin-top:2px}
+.pfields{padding:0}
+.prow{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule);align-items:center}
+.prow:last-child{border-bottom:none}
+.plbl{font-family:var(--mono);font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);padding:10px 14px;background:var(--bg2);border-right:1px solid var(--rule);height:100%;display:flex;align-items:center}
+.pval{padding:10px 14px;font-size:.85rem;font-family:var(--sans)}
+.prow.editable .pval input{width:100%;border:none;outline:none;background:transparent;font-family:var(--sans);font-size:.85rem;color:var(--ink)}
+.prow.editable{background:var(--bg)}
+.prow.editable:focus-within{background:#fffef8}
+.prow.editable:focus-within .plbl{background:#f5f3e8}
+
+@media(max-width:768px){
+  .login-body{grid-template-columns:1fr}
+  .login-hero{display:none}
+  .app-body{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .frow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginScreen" class="screen active">
+  <div class="login-page">
+    <header class="login-header">
+      <div class="login-wordmark">ZHCET<span>·</span>DB</div>
+      <div class="login-tagline">Faculty Records System</div>
+    </header>
+
+    <div class="login-body">
+      <div class="login-hero">
+        <div class="hero-big">AMU</div>
+        <div class="hero-text">
+          <h1>ZHCET<br/><em>Faculty</em><br/>Database</h1>
+          <p>Centralised faculty records for Zakir Husain College of Engineering &amp; Technology, Aligarh Muslim University.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><strong id="hsFaculty">—</strong><span>Faculty members</span></div>
+          <div class="hstat"><strong>9</strong><span>Departments</span></div>
+          <div class="hstat"><strong id="hsPgStatus">—</strong><span>Database</span></div>
+        </div>
+      </div>
+
+      <div class="login-form-side">
+        <div class="login-box">
+          <h2>SIGN IN</h2>
+          <p class="sub">Select your role to continue</p>
+
+          <div id="apiBar"></div>
+
+          <div class="seg">
+            <button class="seg-btn active" onclick="setRole('admin')">Admin</button>
+            <button class="seg-btn" onclick="setRole('faculty')">Faculty</button>
+            <button class="seg-btn" onclick="setRole('student')">Student</button>
+          </div>
+
+          <div id="loginAlert"></div>
+
+          <div class="fl">
+            <label>Login ID</label>
+            <input type="text" id="loginId" placeholder="Enter your ID"/>
+          </div>
+          <div class="fl">
+            <label>Password</label>
+            <input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
+          </div>
+          <button class="btn btn-blk btn-full" id="loginBtn" onclick="doLogin()">Sign In →</button>
+
+          <div class="creds">
+            <strong>Demo credentials</strong><br/>
+            Admin: <code>admin</code> / <code>admin123</code><br/>
+            Faculty: <code>CSE001</code> / <code>pass1234</code><br/>
+            Student: <code>student</code> / <code>student</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="login-footer">
+      <span>ZHCET · Aligarh Muslim University</span>
+      <span>Powered by Netlify Functions + PostgreSQL</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="appScreen" class="screen">
+  <div class="app-frame">
+    <div class="topbar">
+      <div class="t-left">
+        <div class="t-wordmark">ZHCET<span>·</span>DB</div>
+        <div class="t-sep"></div>
+        <span id="tUser"></span>
+      </div>
+      <div class="t-right">
+        <span id="tRole" class="rpill"></span>
+        <button class="btn btn-ghost btn-sm" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)" onclick="logout()">Sign out</button>
+      </div>
+    </div>
+
+    <div class="app-body">
+      <aside class="sidebar">
+        <div class="pg-status">
+          <span class="dot checking" id="pgDot"></span>
+          <span id="pgTxt" style="font-family:var(--mono);font-size:.68rem;color:var(--ink3)">Connecting…</span>
+        </div>
+        <span class="sidebar-lbl">Navigation</span>
+        <nav id="sideNav"></nav>
+      </aside>
+
+      <main class="main">
+        <div id="gAlert"></div>
+
+        <!-- ── Search ── -->
+        <div id="panel-search" class="panel">
+          <div class="ph">
+            <div class="ph-left">
+              <h2>SEARCH FACULTY</h2>
+              <p>Browse the faculty directory · <span id="srCount">—</span> results</p>
+            </div>
+          </div>
+          <div class="stats" id="statsRow"></div>
+          <div class="sbar">
+            <input type="text" id="searchText" placeholder="Name, ID, specialization, email…" oninput="renderSearch()"/>
+            <select id="searchDept" onchange="renderSearch()"><option value="">All Departments</option></select>
+            <select id="searchDesig" onchange="renderSearch()"><option value="">All Designations</option></select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th>ID</th><th>Name</th><th>Department</th><th>Designation</th>
+                <th>Mobile</th><th>Email</th><th>Specialization</th>
+              </tr></thead>
+              <tbody id="searchTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── Manage ── -->
+        <div id="panel-manage" class="panel">
+          <div class="ph">
+            <div class="ph-left">
+              <h2>MANAGE RECORDS</h2>
+              <p>Add · edit · delete faculty entries in PostgreSQL</p>
+            </div>
+            <button class="btn btn-blk btn-sm" onclick="openAddModal()">+ Add Faculty</button>
+          </div>
+          <div class="sbar">
+            <input type="text" id="manageSearch" placeholder="Filter by name or ID…" oninput="renderManage()"/>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th>ID</th><th>Name</th><th>Department</th><th>Designation</th>
+                <th>Mobile</th><th>Email</th><th>Area</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="manageTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── Profile ── -->
+        <div id="panel-profile" class="panel">
+          <div class="ph">
+            <div class="ph-left"><h2>MY PROFILE</h2><p>Update your contact information</p></div>
+          </div>
+          <div class="profile-wrap">
+            <div class="pcard">
+              <div class="pcard-head">
+                <div class="avatar" id="pAvatar"></div>
+                <div><div class="pname" id="pName"></div><div class="pdesig" id="pDesig"></div></div>
+              </div>
+              <div class="pfields" id="pFields"></div>
+            </div>
+            <div style="margin-top:1rem;display:flex;gap:8px">
+              <button class="btn btn-blk btn-sm" onclick="saveProfile()">Save changes</button>
+            </div>
+            <div id="pAlert" style="margin-top:.75rem"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Faculty modal -->
+<div class="mbg" id="fModal">
+  <div class="modal">
+    <h3 id="mTitle">ADD FACULTY</h3>
+    <div id="mAlert"></div>
+    <div class="frow">
+      <div class="fl"><label>Faculty ID *</label><input type="text" id="fId" placeholder="e.g. CSE001"/></div>
+      <div class="fl"><label>Full Name *</label><input type="text" id="fName" placeholder="Dr. Full Name"/></div>
+    </div>
+    <div class="frow">
+      <div class="fl"><label>Department *</label>
+        <select id="fDept">
+          <option value="">Select…</option>
+          <option>Computer Science &amp; Engineering</option>
+          <option>Electronics &amp; Communication</option>
+          <option>Electrical Engineering</option>
+          <option>Mechanical Engineering</option>
+          <option>Civil Engineering</option>
+          <option>Chemical Engineering</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Humanities</option>
+        </select>
+      </div>
+      <div class="fl"><label>Designation *</label>
+        <select id="fDesig">
+          <option value="">Select…</option>
+          <option>Professor</option>
+          <option>Associate Professor</option>
+          <option>Assistant Professor</option>
+          <option>Lecturer</option>
+          <option>Visiting Faculty</option>
+        </select>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fl"><label>Mobile *</label><input type="text" id="fMobile" placeholder="10-digit number"/></div>
+      <div class="fl"><label>Email *</label><input type="email" id="fEmail" placeholder="name@zhcet.ac.in"/></div>
+    </div>
+    <div class="fl"><label>Area of Specialization *</label><input type="text" id="fArea" placeholder="e.g. Machine Learning, VLSI Design"/></div>
+    <div class="fl"><label>Password *</label><input type="password" id="fPass" placeholder="Faculty login password"/></div>
+    <div class="mact">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-blk" onclick="saveFaculty()" id="mSave">Add Faculty</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete modal -->
+<div class="mbg" id="dModal">
+  <div class="modal" style="max-width:360px">
+    <h3>CONFIRM DELETE</h3>
+    <p style="font-size:.85rem;color:var(--ink2);margin:.5rem 0 1.25rem;line-height:1.6">
+      Permanently delete <strong id="dName"></strong> from the database? This cannot be undone.
+    </p>
+    <div class="mact">
+      <button class="btn btn-ghost" onclick="closeDModal()">Cancel</button>
+      <button class="btn btn-red" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+//  CONFIG — works both locally (netlify dev) and on Netlify
+// ═══════════════════════════════════════
+const API = '/api';   // proxied by Netlify redirect rules
+
+const DEPTS  = ['Computer Science & Engineering','Electronics & Communication','Electrical Engineering','Mechanical Engineering','Civil Engineering','Chemical Engineering','Mathematics','Physics','Humanities'];
+const DESIGS = ['Professor','Associate Professor','Assistant Professor','Lecturer','Visiting Faculty'];
+
+// ── offline fallback data ──
+const SEED_FACULTY = [
+  {id:'CSE001',name:'Dr. Arjun Mehta',dept:'Computer Science & Engineering',desig:'Professor',mobile:'9876543210',email:'arjun.mehta@zhcet.ac.in',area:'Machine Learning, Deep Learning',pass:'pass1234'},
+  {id:'CSE002',name:'Dr. Priya Sharma',dept:'Computer Science & Engineering',desig:'Associate Professor',mobile:'9123456789',email:'priya.sharma@zhcet.ac.in',area:'Database Systems, Data Mining',pass:'pass1234'},
+  {id:'ECE001',name:'Dr. Ravi Kumar',dept:'Electronics & Communication',desig:'Professor',mobile:'9871234560',email:'ravi.kumar@zhcet.ac.in',area:'VLSI Design, Embedded Systems',pass:'pass1234'},
+  {id:'ECE002',name:'Ms. Nazia Siddiqui',dept:'Electronics & Communication',desig:'Assistant Professor',mobile:'9456789012',email:'nazia.siddiqui@zhcet.ac.in',area:'Signal Processing, IoT',pass:'pass1234'},
+  {id:'EE001',name:'Dr. Mohd Farid',dept:'Electrical Engineering',desig:'Professor',mobile:'9345678901',email:'mohd.farid@zhcet.ac.in',area:'Power Systems, Renewable Energy',pass:'pass1234'},
+  {id:'ME001',name:'Dr. Sunita Gupta',dept:'Mechanical Engineering',desig:'Associate Professor',mobile:'9234567890',email:'sunita.gupta@zhcet.ac.in',area:'Thermodynamics, Fluid Mechanics',pass:'pass1234'},
+  {id:'MATH001',name:'Dr. Salma Khan',dept:'Mathematics',desig:'Professor',mobile:'9012345678',email:'salma.khan@zhcet.ac.in',area:'Algebra, Numerical Methods',pass:'pass1234'},
+  {id:'CSE003',name:'Mr. Vivek Rao',dept:'Computer Science & Engineering',desig:'Assistant Professor',mobile:'9901234567',email:'vivek.rao@zhcet.ac.in',area:'Operating Systems, Computer Networks',pass:'pass1234'},
+];
+const SEED_USERS = [
+  {id:'admin',role:'admin',pass:'admin123',name:'Administrator'},
+  {id:'student',role:'student',pass:'student',name:'Student User'},
+];
+
+let useAPI     = false;
+let offlineDB  = { faculty: JSON.parse(JSON.stringify(SEED_FACULTY)), users: JSON.parse(JSON.stringify(SEED_USERS)) };
+let allFaculty = [];
+let currentUser = null;
+let currentRole = 'admin';
+let editingId   = null;
+let deleteId    = null;
+
+// ── API helpers ──
+async function apiFetch(path, opts={}) {
+  const res = await fetch(API + path, { headers:{'Content-Type':'application/json'}, ...opts });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+const apiGet  = p       => apiFetch(p);
+const apiPost = (p,b)   => apiFetch(p, {method:'POST', body:JSON.stringify(b)});
+const apiPut  = (p,b)   => apiFetch(p, {method:'PUT',  body:JSON.stringify(b)});
+const apiDel  = p       => apiFetch(p, {method:'DELETE'});
+
+// ── health check ──
+async function checkHealth() {
+  setPgStatus('checking','Connecting…');
+  try {
+    const h = await Promise.race([apiGet('/health'), new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),3000))]);
+    useAPI = true;
+    if (h.postgres === 'connected') {
+      setPgStatus('on','PostgreSQL connected');
+      setBar('ok','✓ Connected to Neon PostgreSQL');
+      document.getElementById('hsPgStatus').textContent = 'Online';
+    } else {
+      setPgStatus('off','DB offline');
+      setBar('warn','⚠ Server reachable but database is offline');
+      document.getElementById('hsPgStatus').textContent = 'Offline';
+    }
+    return h.postgres === 'connected';
+  } catch {
+    useAPI = false;
+    setPgStatus('off','Demo mode');
+    setBar('warn','⚠ Running in demo mode — data resets on refresh');
+    document.getElementById('hsPgStatus').textContent = 'Demo';
+    return false;
+  }
+}
+
+function setPgStatus(state, text) {
+  document.getElementById('pgDot').className = 'dot ' + (state==='on'?'on':state==='off'?'off':'checking');
+  document.getElementById('pgTxt').textContent = text;
+}
+
+function setBar(type, msg) {
+  const b = document.getElementById('apiBar');
+  b.className = type; b.textContent = msg;
+}
+
+// ── load faculty ──
+async function loadFaculty() {
+  if (useAPI) {
+    try { allFaculty = await apiGet('/faculty'); } catch { allFaculty = offlineDB.faculty; }
+  } else {
+    allFaculty = offlineDB.faculty;
+  }
+  document.getElementById('hsFaculty').textContent = allFaculty.length;
+}
+
+// ════════════════════════════════
+//  LOGIN
+// ════════════════════════════════
+function setRole(r) {
+  currentRole = r;
+  document.querySelectorAll('.seg-btn').forEach((b,i) => b.classList.toggle('active',['admin','faculty','student'][i]===r));
+  document.getElementById('loginId').placeholder = r==='admin'?'Admin ID':r==='faculty'?'Faculty ID':'Student ID';
+}
+
+async function doLogin() {
+  const id   = document.getElementById('loginId').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const al   = document.getElementById('loginAlert');
+  al.innerHTML = '';
+  if (!id||!pass) { showAlert(al,'Please enter ID and password','er'); return; }
+  const btn = document.getElementById('loginBtn');
+  btn.innerHTML = '<span class="spin"></span> Signing in…'; btn.disabled = true;
+  let user = null;
+  try {
+    if (useAPI) {
+      const r = await apiPost('/login',{id,pass,role:currentRole});
+      user = r.user;
+    } else {
+      if (currentRole==='faculty') {
+        const f=offlineDB.faculty.find(x=>x.id===id&&x.pass===pass);
+        if(f) user={id:f.id,name:f.name,role:'faculty'};
+      } else {
+        const u=offlineDB.users.find(x=>x.id===id&&x.pass===pass&&x.role===currentRole);
+        if(u) user={...u};
+      }
+    }
+  } catch(e) { showAlert(al,e.message,'er'); btn.innerHTML='Sign In →'; btn.disabled=false; return; }
+  if (!user) { showAlert(al,'Invalid credentials','er'); btn.innerHTML='Sign In →'; btn.disabled=false; return; }
+  currentUser = user;
+  btn.innerHTML='Sign In →'; btn.disabled=false;
+  await launchApp();
+}
+
+async function launchApp() {
+  await loadFaculty();
+  document.getElementById('loginScreen').classList.remove('active');
+  document.getElementById('appScreen').classList.add('active');
+  document.getElementById('tUser').textContent = currentUser.name;
+  const rp = document.getElementById('tRole');
+  rp.className = 'rpill rp-'+currentUser.role;
+  rp.textContent = currentUser.role;
+  buildSidebar();
+  buildFilters();
+  switchPanel('search');
+  if (currentUser.role==='faculty') renderProfile();
+}
+
+// ════════════════════════════════
+//  SIDEBAR
+// ════════════════════════════════
+function buildSidebar() {
+  let items = [];
+  if (currentUser.role==='admin')   items=[{id:'search',ico:'⌕',label:'Search Database'},{id:'manage',ico:'⚙',label:'Manage Records'}];
+  else if(currentUser.role==='faculty') items=[{id:'search',ico:'⌕',label:'Search Database'},{id:'profile',ico:'◉',label:'My Profile'}];
+  else items=[{id:'search',ico:'⌕',label:'Search Database'}];
+  document.getElementById('sideNav').innerHTML = items.map(i=>
+    `<button class="nav-btn" data-p="${i.id}" onclick="switchPanel('${i.id}')"><span class="ico">${i.ico}</span>${i.label}</button>`
+  ).join('');
+}
+
+function switchPanel(id) {
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.p===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+  if(id==='search') renderSearch();
+  if(id==='manage') renderManage();
+  if(id==='profile') renderProfile();
+}
+
+function buildFilters() {
+  const ds=document.getElementById('searchDept');
+  DEPTS.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;ds.appendChild(o);});
+  const dz=document.getElementById('searchDesig');
+  DESIGS.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;dz.appendChild(o);});
+}
+
+// ════════════════════════════════
+//  SEARCH
+// ════════════════════════════════
+function renderSearch() {
+  const q    =(document.getElementById('searchText').value||'').toLowerCase();
+  const dept =document.getElementById('searchDept').value;
+  const desig=document.getElementById('searchDesig').value;
+  const res  =allFaculty.filter(f=>{
+    const mq=!q||f.id.toLowerCase().includes(q)||f.name.toLowerCase().includes(q)||(f.area||'').toLowerCase().includes(q)||(f.email||'').toLowerCase().includes(q);
+    return mq&&(!dept||f.dept===dept)&&(!desig||f.desig===desig);
+  });
+  document.getElementById('srCount').textContent = res.length;
+  document.getElementById('statsRow').innerHTML=`
+    <div class="sc"><div class="sc-n">${allFaculty.length}</div><div class="sc-l">Total Faculty</div></div>
+    <div class="sc"><div class="sc-n">${[...new Set(allFaculty.map(f=>f.dept))].length}</div><div class="sc-l">Departments</div></div>
+    <div class="sc"><div class="sc-n">${allFaculty.filter(f=>f.desig==='Professor').length}</div><div class="sc-l">Professors</div></div>
+    <div class="sc"><div class="sc-n">${res.length}</div><div class="sc-l">Results</div></div>
+  `;
+  const tb=document.getElementById('searchTbody');
+  if(!res.length){tb.innerHTML=`<tr><td colspan="7" class="no-r">No records match your search.</td></tr>`;return;}
+  tb.innerHTML=res.map(f=>`<tr>
+    <td><span class="chip">${f.id}</span></td>
+    <td class="name-f">${f.name}</td>
+    <td><span class="tag-dept">${abbr(f.dept)}</span></td>
+    <td><span class="tag-desig">${f.desig}</span></td>
+    <td style="font-family:var(--mono);font-size:.72rem">${f.mobile}</td>
+    <td class="email-f">${f.email}</td>
+    <td class="area-f">${f.area}</td>
+  </tr>`).join('');
+}
+
+function abbr(d){
+  return {
+    'Computer Science & Engineering':'CSE','Electronics & Communication':'ECE',
+    'Electrical Engineering':'EE','Mechanical Engineering':'ME','Civil Engineering':'CE',
+    'Chemical Engineering':'ChE','Mathematics':'Math','Physics':'Phy','Humanities':'Hum'
+  }[d]||d;
+}
+
+// ════════════════════════════════
+//  MANAGE
+// ════════════════════════════════
+function renderManage() {
+  const q=(document.getElementById('manageSearch').value||'').toLowerCase();
+  const res=allFaculty.filter(f=>!q||f.id.toLowerCase().includes(q)||f.name.toLowerCase().includes(q));
+  const tb=document.getElementById('manageTbody');
+  if(!res.length){tb.innerHTML=`<tr><td colspan="8" class="no-r">No records found.</td></tr>`;return;}
+  tb.innerHTML=res.map(f=>`<tr>
+    <td><span class="chip">${f.id}</span></td>
+    <td class="name-f">${f.name}</td>
+    <td><span class="tag-dept">${abbr(f.dept)}</span></td>
+    <td><span class="tag-desig">${f.desig}</span></td>
+    <td style="font-family:var(--mono);font-size:.72rem">${f.mobile}</td>
+    <td class="email-f">${f.email}</td>
+    <td class="area-f">${f.area}</td>
+    <td><div class="acts">
+      <button class="btn btn-ghost btn-sm" onclick="openEdit('${f.id}')">Edit</button>
+      <button class="btn btn-red btn-sm" onclick="openDel('${f.id}')">Delete</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+// ════════════════════════════════
+//  PROFILE
+// ════════════════════════════════
+function renderProfile() {
+  const f=allFaculty.find(x=>x.id===currentUser.id);
+  if(!f) return;
+  const ini=f.name.split(' ').filter(w=>/[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?';
+  document.getElementById('pAvatar').textContent=ini;
+  document.getElementById('pName').textContent=f.name;
+  document.getElementById('pDesig').textContent=`${f.desig} · ${f.dept}`;
+  document.getElementById('pFields').innerHTML=`
+    <div class="prow"><span class="plbl">Faculty ID</span><span class="pval">${f.id}</span></div>
+    <div class="prow"><span class="plbl">Name</span><span class="pval">${f.name}</span></div>
+    <div class="prow"><span class="plbl">Department</span><span class="pval">${f.dept}</span></div>
+    <div class="prow"><span class="plbl">Designation</span><span class="pval">${f.desig}</span></div>
+    <div class="prow editable"><span class="plbl">Mobile</span><span class="pval"><input type="text" id="eMobile" value="${f.mobile}"/></span></div>
+    <div class="prow editable"><span class="plbl">Email</span><span class="pval"><input type="email" id="eEmail" value="${f.email}"/></span></div>
+    <div class="prow"><span class="plbl">Specialization</span><span class="pval">${f.area}</span></div>
+  `;
+  document.getElementById('pAlert').innerHTML='';
+}
+
+async function saveProfile() {
+  const mob=document.getElementById('eMobile').value.trim();
+  const em=document.getElementById('eEmail').value.trim();
+  const al=document.getElementById('pAlert');
+  if(!mob||!/^\d{10}$/.test(mob)){showAlert(al,'Enter a valid 10-digit mobile number','er');return;}
+  if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showAlert(al,'Enter a valid email address','er');return;}
+  try {
+    if(useAPI) { await apiPut(`/faculty/${currentUser.id}`,{mobile:mob,email:em}); await loadFaculty(); }
+    else { const f=offlineDB.faculty.find(x=>x.id===currentUser.id); if(f){f.mobile=mob;f.email=em;} allFaculty=offlineDB.faculty; }
+    showAlert(al,'Contact details updated successfully','ok');
+    renderSearch();
+  } catch(e){showAlert(al,e.message,'er');}
+}
+
+// ════════════════════════════════
+//  ADD / EDIT
+// ════════════════════════════════
+function openAddModal(){
+  editingId=null;
+  document.getElementById('mTitle').textContent='ADD FACULTY';
+  document.getElementById('mSave').textContent='Add Faculty';
+  ['fId','fName','fMobile','fEmail','fArea','fPass'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('fDept').value=''; document.getElementById('fDesig').value='';
+  document.getElementById('fId').disabled=false;
+  document.getElementById('mAlert').innerHTML='';
+  document.getElementById('fModal').classList.add('open');
+}
+
+function openEdit(id){
+  editingId=id;
+  const f=allFaculty.find(x=>x.id===id);
+  document.getElementById('mTitle').textContent='EDIT FACULTY';
+  document.getElementById('mSave').textContent='Save Changes';
+  document.getElementById('fId').value=f.id; document.getElementById('fId').disabled=true;
+  document.getElementById('fName').value=f.name;
+  document.getElementById('fDept').value=f.dept; document.getElementById('fDesig').value=f.desig;
+  document.getElementById('fMobile').value=f.mobile; document.getElementById('fEmail').value=f.email;
+  document.getElementById('fArea').value=f.area; document.getElementById('fPass').value=f.pass||'';
+  document.getElementById('mAlert').innerHTML='';
+  document.getElementById('fModal').classList.add('open');
+}
+
+function closeModal(){ document.getElementById('fModal').classList.remove('open'); }
+
+async function saveFaculty(){
+  const id    =document.getElementById('fId').value.trim().toUpperCase();
+  const name  =document.getElementById('fName').value.trim();
+  const dept  =document.getElementById('fDept').value;
+  const desig =document.getElementById('fDesig').value;
+  const mobile=document.getElementById('fMobile').value.trim();
+  const email =document.getElementById('fEmail').value.trim();
+  const area  =document.getElementById('fArea').value.trim();
+  const pass  =document.getElementById('fPass').value.trim();
+  const al=document.getElementById('mAlert');
+  if(!id||!name||!dept||!desig||!mobile||!email||!area||!pass){showAlert(al,'All fields are required','er');return;}
+  if(!/^\d{10}$/.test(mobile)){showAlert(al,'Mobile must be 10 digits','er');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAlert(al,'Invalid email format','er');return;}
+  const rec={id,name,dept,desig,mobile,email,area,pass};
+  try{
+    if(useAPI){
+      if(!editingId) await apiPost('/faculty',rec);
+      else           await apiPut(`/faculty/${editingId}`,rec);
+      await loadFaculty();
+    } else {
+      if(!editingId){
+        if(offlineDB.faculty.find(x=>x.id===id)){showAlert(al,'Faculty ID already exists','er');return;}
+        offlineDB.faculty.push(rec);
+      } else {
+        const i=offlineDB.faculty.findIndex(x=>x.id===editingId);
+        offlineDB.faculty[i]=rec;
+      }
+      allFaculty=offlineDB.faculty;
+    }
+    closeModal(); renderManage(); renderSearch();
+  } catch(e){showAlert(al,e.message,'er');}
+}
+
+// ════════════════════════════════
+//  DELETE
+// ════════════════════════════════
+function openDel(id){
+  deleteId=id;
+  document.getElementById('dName').textContent=allFaculty.find(x=>x.id===id)?.name||id;
+  document.getElementById('dModal').classList.add('open');
+}
+function closeDModal(){ document.getElementById('dModal').classList.remove('open'); }
+async function confirmDelete(){
+  try{
+    if(useAPI){ await apiDel(`/faculty/${deleteId}`); await loadFaculty(); }
+    else { offlineDB.faculty=offlineDB.faculty.filter(x=>x.id!==deleteId); allFaculty=offlineDB.faculty; }
+    closeDModal(); renderManage(); renderSearch();
+  } catch(e){ closeDModal(); showAlert(document.getElementById('gAlert'),e.message,'er'); }
+}
+
+// ════════════════════════════════
+//  UTILS
+// ════════════════════════════════
+function showAlert(el,msg,type){
+  el.innerHTML=`<div class="alert alert-${type==='ok'?'ok':'er'}">${msg}</div>`;
+  if(type==='ok') setTimeout(()=>{el.innerHTML='';},3500);
+}
+function logout(){
+  currentUser=null; allFaculty=[];
+  document.getElementById('appScreen').classList.remove('active');
+  document.getElementById('loginScreen').classList.add('active');
+  document.getElementById('loginId').value=''; document.getElementById('loginPass').value='';
+  document.getElementById('loginAlert').innerHTML='';
+  setRole('admin');
+}
+
+// ════════════════════════════════
+//  INIT
+// ════════════════════════════════
+(async()=>{
+  await checkHealth();
+  if(useAPI){
+    try{ const f=await apiGet('/faculty'); document.getElementById('hsFaculty').textContent=f.length; }catch{}
+  } else {
+    document.getElementById('hsFaculty').textContent=offlineDB.faculty.length;
+  }
+})();
+</script>
+</body>
+</html>
